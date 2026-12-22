@@ -1,0 +1,28 @@
+name: C++ CI Pipeline
+
+# Define when the workflow should execute
+on:
+  push:
+    branches: [ main ]
+
+  pull_request:
+    branches: [ main ]
+
+
+# Define the jobs that will execute
+jobs:
+
+  build:
+
+    # Operating system to execute the job on
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Get the repository files
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Compile the C++ program
+      - name: Compile C++ program
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic LibrarySys.cpp -o library_system
