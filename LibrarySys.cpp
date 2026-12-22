@@ -60,6 +60,7 @@ using Stock = std::vector<std::unique_ptr<LibraryItem>>;
 class Book : public LibraryItem {
 
     private:
+    std::string Is = "Book";
     std::string Author;
 
     public:
@@ -75,8 +76,8 @@ class Book : public LibraryItem {
     }
     std::string extraDetails() override { return Author; }
     void DisplayItem() override {
-        std::cout << "\n=========================\n"
-        "title: " << title << "\n" << "quantity: " << quantityLeft << "\n" << "Author: " << Author
+        std::cout << "\n=========================\n" <<
+        Is << "title: " << title << "\n" << "quantity: " << quantityLeft << "\n" << "Author: " << Author
                   << "\n=========================\n";
     }
 };
@@ -84,6 +85,7 @@ class Book : public LibraryItem {
 class Movie : public LibraryItem {
 
     private:
+    std::string Is = "Movie";
     float Duration;
     std::string Director;
 
@@ -101,8 +103,8 @@ class Movie : public LibraryItem {
         return iAm;
     }
     void DisplayItem() override {
-        std::cout << "\n=========================\n"
-        "title: " << title << "\n" << "quantity: " << quantityLeft << "\n" << "Director: " << Director << "Duration: " << Duration
+        std::cout << "\n=========================\n" <<
+        Is << "title: " << title << "\n" << "quantity: " << quantityLeft << "\n" << "Director: " << Director << "Duration: " << Duration
                   << "\n=========================\n";
     }
 };
@@ -205,7 +207,23 @@ class Library {
                 }
             }
             cout << "it looks like you have not borrowed this item \n";
+        }
+        void search() {
 
+            std::cout << "What are you searching for" << "\n";
+            std::string title;
+            getline(std::cin >>ws, title);
+            bool flag = true;
+
+            for (auto &x : stock) {
+                if (x->getTitle() == title) {
+                    x->DisplayItem();
+                    flag = false;
+                }
+            }
+            if (flag) {
+                std::cout << "It looks like we dont have that in stock!" << "\n";
+            }
         }
         
     };
@@ -274,6 +292,8 @@ void displayMenu() {
 
 }
 
+
+
 int main() {
 
     Library library;
@@ -284,7 +304,12 @@ int main() {
 
         int choice;
         std::cin >> choice;
-
+        if (cin.fail()) {
+                std::cout << "Invalid input, try again. \n";
+                cin.clear();
+                cin.ignore(10000, '\n');
+                continue;
+            }
         switch (choice)
         {
         case 1:
@@ -302,9 +327,15 @@ int main() {
         case 5:
             library.returnItem();
             break;
+        case 6:
+            library.search();
+            break;
+        case 7:
+            return 0;
+            break;
         
         default:
-            return 0;
+            
             break;
         }
     }
