@@ -25,4 +25,4 @@ jobs:
 
       # Compile the C++ program
       - name: Compile C++ program
-        run: g++ -std=c++17 -Wall -Wextra -Wpedantic LibrarySys.cpp -o library_system
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic LibrarySys.cpp Library.cpp Movie.cpp Book.cpp LibItems.cpp -o library_system
